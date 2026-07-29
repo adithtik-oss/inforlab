@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informatika Studio - Belajar, Berkarya, Berinovasi</title>
+    <meta name="description" content="Platform pembelajaran Informatika SMA modern interaktif untuk menguasai teknologi masa depan.">
+    
+    <!-- Google Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Framework Stylesheets -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --navy-dark: #090d16;
+            --navy-medium: #0F172A;
+            --navy-light: #1E293B;
+            --blue-primary: #2563EB;
+            --cyan-accent: #06B6D4;
+            --white: #FFFFFF;
+            --gray-light: #F8FAFC;
+            --text-muted: #94A3B8;
+            
+            --glass-bg: rgba(15, 23, 42, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --font-poppins: 'Poppins', sans-serif;
+        }
+
+        [data-bs-theme="light"] {
+            --navy-dark: #F8FAFC;
+            --navy-medium: #FFFFFF;
+            --navy-light: #F1F5F9;
+            --blue-primary: #1D4ED8;
+            --cyan-accent: #0891B2;
+            --white: #0F172A;
+            --text-muted: #64748B;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(15, 23, 42, 0.1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: var(--font-poppins);
+            background-color: var(--navy-dark);
+            color: var(--white);
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .fs-7 { font-size: 0.825rem !important; }
+        .tracking-wider { letter-spacing: 0.12em; }
+        .text-cyan { color: var(--cyan-accent) !important; }
+        .text-gray { color: var(--text-muted) !important; }
+        .bg-navy-dark { background-color: var(--navy-dark); }
+        .bg-navy-light { background-color: var(--navy-medium); }
+
+        .bg-primary-gradient {
+            background: linear-gradient(135deg, var(--blue-primary), var(--cyan-accent));
+        }
+        .text-gradient-cyan {
+            background: linear-gradient(90deg, #38BDF8, var(--cyan-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #preloader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--navy-dark);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .navbar {
+            padding: 1rem 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            background-color: transparent;
+            border-bottom: 1px solid transparent;
+        }
+        .navbar.scrolled {
+            padding: 0.6rem 0;
+            background-color: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, var(--cyan-accent), var(--blue-primary));
+            color: white;
+            font-weight: 700;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--white);
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 0.5rem 0.9rem !important;
+            position: relative;
+            opacity: 0.85;
+            transition: all 0.3s ease;
+        }
+        .navbar-nav .nav-link:hover, 
+        .navbar-nav .nav-link.active {
+            opacity: 1;
+            color: var(--cyan-accent) !important;
+        }
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%; width: 0; height: 2px;
+            background: var(--cyan-accent);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(-50%);
+        }
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            width: 60%;
+        }
+
+        .btn-cyan {
+            background: linear-gradient(135deg, #06B6D4, #0891B2);
+            color: white;
+            border: none;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-cyan:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(6, 182, 212, 0.4);
+            color: white;
+        }
+        .shadow-glow {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.25);
+        }
+
+        .hero-section {
+            background-image: url('image_cf3ca1.jpg');
+            background-size: cover;
+            background-position: center top;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        .hero-bg-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(9, 13, 22, 0.65) 0%, rgba(9, 13, 22, 0.88) 100%);
+            z-index: 1;
+        }
+
+        .card-feature {
+            background: var(--navy-medium);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            height: 100%;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card-feature:hover {
+            transform: translateY(-8px);
+            background: linear-gradient(145deg, var(--navy-medium), rgba(37, 99, 235, 0.08));
+            border-color: rgba(6, 182, 212, 0.4);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), 0 0 20px rgba(6, 182, 212, 0.2);
+        }
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--cyan-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+        }
+        .card-feature:hover .icon-box {
+            background: var(--cyan-accent);
+            color: white;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .materi-card {
+            background: var(--navy-light);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        .materi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+            border-color: rgba(6, 182, 212, 0.3);
+        }
+        .materi-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+        }
+        .materi-card img {
+            transition: transform 0.5s ease;
+        }
+        .materi-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .bg-glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+        }
+        .bg-dark-input {
+            background: rgba(15, 23, 42, 0.6) !important;
+            border: 1px solid var(--glass-border) !important;
+            color: white !important;
+        }
+        .bg-dark-input:focus {
+            border-color: var(--cyan-accent) !important;
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.25) !important;
+        }
+
+        .media-item {
+            border-radius: 12px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .media-item:hover, .media-item.active-media {
+            background: rgba(37, 99, 235, 0.12);
+            border-color: rgba(6, 182, 212, 0.3);
+        }
+        .media-icon {
+            width: 45px; height: 45px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .lkpd-card {
+            background: var(--navy-medium);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+        .lkpd-card:hover {
+            border-color: var(--cyan-accent);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.15);
+        }
+
+        .leaderboard-item {
+            background: rgba(15, 23, 42, 0.4);
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--text-muted);
+        }
+        .leaderboard-item.rank-1 { border-left-color: #FBBF24; background: rgba(251, 191, 36, 0.08); }
+        .leaderboard-item.rank-2 { border-left-color: #94A3B8; background: rgba(148, 163, 184, 0.08); }
+        .leaderboard-item.rank-3 { border-left-color: #CD7F32; background: rgba(205, 127, 50, 0.08); }
+        
+        .rank-num { font-weight: 700; width: 20px; text-align: center; }
+        .avatar-sm { width: 36px; height: 36px; border-radius: 50%; background: #334155; }
+
+        .gallery-card {
+            cursor: pointer;
+            position: relative;
+        }
+        .gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(0deg, rgba(9,13,22,0.95) 0%, rgba(9,13,22,0.2) 100%);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        .gallery-card:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .icon-contact {
+            width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .social-icon-btn {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: var(--navy-light);
+            color: white; display: inline-flex;
+            align-items: center; justify-content: center;
+            text-decoration: none; transition: all 0.3s ease;
+        }
+        .social-icon-btn:hover {
+            background: var(--cyan-accent);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Toast notifications */
+        .toast-container {
+            z-index: 1080;
+        }
+
+        @media (max-width: 991.98px) {
+            .navbar-collapse {
+                background: var(--navy-medium);
+                padding: 1.5rem;
+                border-radius: 12px;
+                margin-top: 1rem;
+                border: 1px solid var(--glass-border);
+            }
+            .w-100-mobile {
+                width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="text-center">
+            <div class="spinner-border text-cyan mb-3" style="width: 3rem; height: 3rem;" role="status"></div>
+            <p class="text-light-cyan fw-semibold fs-7 tracking-wider">INFORMATIKA STUDIO</p>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#beranda">
+                <div class="logo-badge me-2">AI</div>
+                <div>
+                    <span class="fw-bold text-white d-block lh-1">Informatika Studio</span>
+                    <small class="text-cyan fs-7">Belajar • Berkarya • Berinovasi</small>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars fs-4"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active" href="#beranda">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#materi">Materi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#media">Media Interaktif</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#lkpd">LKPD</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#quiz">Quiz</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#portofolio">Portofolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#galeri">Galeri</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <button class="btn btn-cyan btn-sm px-3 rounded-pill" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            <i class="fas fa-user-circle me-1"></i> Login
+                        </button>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <button id="themeToggle" class="btn btn-link nav-link text-white border-0 p-0 fs-5" title="Ubah Tema">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="beranda" class="hero-section d-flex align-items-center position-relative overflow-hidden">
+        <div class="hero-bg-overlay"></div>
+        <div class="container position-relative z-3">
+            <div class="row min-vh-100 align-items-center pt-5">
+                <div class="col-lg-8 text-white" data-aos="fade-up" data-aos-duration="1200">
+                    <span class="badge bg-primary-gradient px-3 py-2 rounded-pill mb-3 text-uppercase tracking-wider fs-7 fw-semibold">
+                        BELAJAR • BERKARYA • BERINOVASI
+                    </span>
+                    <h1 class="display-4 fw-bold mb-3">
+                        Belajar Informatika, <br>
+                        <span class="text-gradient-cyan">Menguasai Teknologi</span> Masa Depan.
+                    </h1>
+                    <p class="lead text-gray mb-4 fs-6 opacity-90">
+                        Belajar Coding, Kecerdasan Artifisial, Berpikir Komputasional, Jaringan Komputer, Basis Data, Analisis Data, dan Multimedia secara interaktif, kreatif, dan menyenangkan.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#materi" class="btn btn-cyan btn-lg px-4 py-3 rounded-pill shadow-glow">
+                            🚀 Mulai Belajar
+                        </a>
+                        <a href="#media" class="btn btn-outline-light btn-lg px-4 py-3 rounded-pill">
+                            📚 Jelajahi Materi
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-navy-dark position-relative">
+        <div class="container py-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="fw-bold text-white mb-2">Fitur & Pilar Informatika</h2>
+                <p class="text-muted">Kompetensi esensial abad 21 yang dirancang untuk kebutuhan siswa SMA</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-feature text-center">
+                        <div class="icon-box mb-4"><i class="fas fa-code"></i></div>
+                        <h5>💻 Coding</h5>
+                        <p class="text-muted fs-7 mb-0">Implementasi logika terstruktur menggunakan bahasa Python dan JavaScript modern.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-feature text-center">
+                        <div class="icon-box mb-4"><i class="fas fa-robot"></i></div>
+                        <h5>🤖 Artificial Intelligence</h5>
+                        <p class="text-muted fs-7 mb-0">Eksplorasi Machine Learning, Machine Vision, dan pemanfaatan AI Agent secara etis.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card-feature text-center">
+                        <div class="icon-box mb-4"><i class="fas fa-brain"></i></div>
+                        <h5>🧠 Computational Thinking</h5>
+                        <p class="text-muted fs-7 mb-0">Dekomposisi masalah, pengenalan pola, abstraksi, serta algoritma pemecahan masalah.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card-feature text-center">
+                        <div class="icon-box mb-4"><i class="fas fa-network-wired"></i></div>
+                        <h5>🌐 Jaringan Komputer</h5>
+                        <p class="text-muted fs-7 mb-0">Memahami topologi jaringan, protokol TCP/IP, keamanan siber dasar, dan IoT.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-feature text-center">
+                        <div class="icon-box mb-4"><i class="fas fa-database"></i></div>
+                        <h5>🗄 Basis Data</h5>
+                        <p class="text-muted fs-7 mb-0">Strukturisasi data relasional dengan SQL dan manajemen penyimpanan modern.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-feature text-center">
+                        <div class="icon-box mb-4"><i class="fas fa-chart-bar"></i></div>
+                        <h5>📊 Analisis Data</h5>
+                        <p class="text-muted fs-7 mb-0">Pengumpulan, pembersihan, interpretasi, dan visualisasi grafik data kompleks.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card-feature text-center">
+                        <div class="icon-box mb-4"><i class="fas fa-palette"></i></div>
+                        <h5>🎨 Multimedia</h5>
+                        <p class="text-muted fs-7 mb-0">Produksi konten digital melalui desain UI/UX, rekayasa audio-video, dan animasi.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card-feature text-center">
+                        <div class="icon-box mb-4"><i class="fas fa-cloud"></i></div>
+                        <h5>☁ Cloud Computing</h5>
+                        <p class="text-muted fs-7 mb-0">Arsitektur komputasi awan, hosting web, serta penerapan SaaS & IaaS sederhana.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="materi" class="py-5 bg-navy-light">
+        <div class="container py-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-end mb-4" data-aos="fade-up">
+                <div>
+                    <h2 class="fw-bold text-white mb-2">Eksplorasi Modul Pembelajaran</h2>
+                    <p class="text-muted mb-0">Kurikulum terstruktur adaptif untuk Informatika SMA Kelas X, XI, dan XII</p>
+                </div>
+                <div class="mt-3 mt-md-0 d-flex gap-2 w-100-mobile">
+                    <input type="text" id="searchMateri" class="form-control bg-dark-input text-white border-0 px-3 rounded-pill" placeholder="Cari materi...">
+                    <select id="filterMateri" class="form-select bg-dark-input text-white border-0 px-3 rounded-pill w-auto">
+                        <option value="all">Semua Kelas</option>
+                        <option value="10">Kelas X</option>
+                        <option value="11">Kelas XI</option>
+                        <option value="12">Kelas XII</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="row g-4" id="materiGrid">
+                <!-- Dynamically populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <section id="media" class="py-5 bg-navy-dark text-white">
+        <div class="container py-4">
+            <div class="text-center mb-5" data-aos="zoom-in">
+                <h2 class="fw-bold mb-2">Media Pembelajaran Interaktif</h2>
+                <p class="text-muted">Laboratorium multimedia multi-format untuk memperjelas konsep abstrak</p>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow-glow">
+                        <iframe id="mediaPlayer" src="https://www.youtube.com/embed/9M4XKi25I2M" title="Video Edukasi Informatika" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="col-lg-6 ps-lg-5" data-aos="fade-left">
+                    <div class="list-interaktif-group">
+                        <div class="media-item d-flex align-items-center p-3 mb-3 active-media" onclick="switchMedia('https://www.youtube.com/embed/9M4XKi25I2M', this)">
+                            <div class="media-icon bg-cyan"><i class="fas fa-video text-white"></i></div>
+                            <div class="ms-3">
+                                <h6 class="mb-1 fw-bold">🎬 Video & Animasi Pembelajaran</h6>
+                                <p class="text-muted fs-7 mb-0">Visualisasi arsitektur komputer dan cara kerja algoritma.</p>
+                            </div>
+                        </div>
+                        <div class="media-item d-flex align-items-center p-3 mb-3" onclick="switchMedia('https://www.youtube.com/embed/rfscVS0vtbw', this)">
+                            <div class="media-icon bg-primary"><i class="fas fa-vr-cardboard text-white"></i></div>
+                            <div class="ms-3">
+                                <h6 class="mb-1 fw-bold">🧪 Simulasi & Praktikum Virtual</h6>
+                                <p class="text-muted fs-7 mb-0">Uji coba perakitan komponen PC dan kalkulator subnetting IP.</p>
+                            </div>
+                        </div>
+                        <div class="media-item d-flex align-items-center p-3 mb-3" onclick="switchMedia('https://www.youtube.com/embed/kqtD5dpn9C8', this)">
+                            <div class="media-icon bg-success"><i class="fas fa-gamepad text-white"></i></div>
+                            <div class="ms-3">
+                                <h6 class="mb-1 fw-bold">🎮 Game Edukasi & Quiz Game</h6>
+                                <p class="text-muted fs-7 mb-0">Asah logika pemrograman seasyik menyelesaikan tantangan game.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="lkpd" class="py-5 bg-navy-light text-white">
+        <div class="container py-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="fw-bold mb-2">LKPD Digital & Tugas Praktikum</h2>
+                <p class="text-muted">Lembar Kerja Peserta Didik berbasis pemecahan masalah (Problem-Based Learning)</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="lkpd-card p-4 text-center">
+                        <div class="fs-1 text-cyan mb-3"><i class="fas fa-file-invoice"></i></div>
+                        <h5 class="fw-bold mb-2">LKPD 01: Algoritma Pencarian</h5>
+                        <p class="text-muted fs-7">Mengukur efisiensi algoritma Linear Search vs Binary Search pada dataset besar.</p>
+                        <div class="d-flex justify-content-center gap-2 mt-4">
+                            <button class="btn btn-sm btn-cyan rounded-pill px-3" onclick="triggerNotification('Mengunduh LKPD 01 (PDF)...')"><i class="fas fa-download me-1"></i> PDF</button>
+                            <button class="btn btn-sm btn-outline-light rounded-pill px-3" onclick="triggerNotification('Membuka Portal Kirim Online...')"><i class="fas fa-paper-plane me-1"></i> Kirim</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="lkpd-card p-4 text-center">
+                        <div class="fs-1 text-primary mb-3"><i class="fas fa-tools"></i></div>
+                        <h5 class="fw-bold mb-2">Praktikum: Topologi Jaringan</h5>
+                        <p class="text-muted fs-7">Simulasi perancangan LAN laboratorium sekolah dengan Packet Tracer.</p>
+                        <div class="d-flex justify-content-center gap-2 mt-4">
+                            <button class="btn btn-sm btn-cyan rounded-pill px-3" onclick="triggerNotification('Mengunduh Modul Praktikum (PDF)...')"><i class="fas fa-download me-1"></i> PDF</button>
+                            <button class="btn btn-sm btn-outline-light rounded-pill px-3" onclick="triggerNotification('Membuka Portal Kirim Online...')"><i class="fas fa-paper-plane me-1"></i> Kirim</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="lkpd-card p-4 text-center">
+                        <div class="fs-1 text-warning mb-3"><i class="fas fa-lightbulb"></i></div>
+                        <h5 class="fw-bold mb-2">Proyek Kelompok: Agent AI</h5>
+                        <p class="text-muted fs-7">Membuat prototipe pengenal gambar berbasis Teachable Machine dan web UI.</p>
+                        <div class="d-flex justify-content-center gap-2 mt-4">
+                            <button class="btn btn-sm btn-cyan rounded-pill px-3" onclick="triggerNotification('Mengunduh Panduan Proyek (PDF)...')"><i class="fas fa-download me-1"></i> PDF</button>
+                            <button class="btn btn-sm btn-outline-light rounded-pill px-3" onclick="triggerNotification('Membuka Portal Kirim Online...')"><i class="fas fa-paper-plane me-1"></i> Kirim</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz" class="py-5 bg-navy-dark text-white">
+        <div class="container py-4">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <span class="text-cyan text-uppercase tracking-wider fw-bold small d-block mb-2">Evaluasi Interaktif</span>
+                    <h2 class="fw-bold mb-3">Quiz & Asesmen HOTS</h2>
+                    <p class="text-muted mb-4">Uji kemampuan berfikir tingkat tinggi (Higher Order Thinking Skills) dengan pengerjaan quiz seru berbatas waktu dan pantau skor harianmu.</p>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="p-3 bg-glass-card rounded-3 text-center">
+                                <i class="fas fa-fire text-warning fs-3 mb-2"></i>
+                                <h6 class="mb-0 fw-bold">Quiz Harian</h6>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 bg-glass-card rounded-3 text-center">
+                                <i class="fas fa-brain text-info fs-3 mb-2"></i>
+                                <h6 class="mb-0 fw-bold">Soal HOTS</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-cyan rounded-pill px-4 py-2.5 mt-4 w-100-mobile" onclick="startQuizModal()">
+                        <i class="fas fa-play me-2"></i> Mulai Quiz Online
+                    </button>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="leaderboard-box p-4 bg-glass-card rounded-4">
+                        <h5 class="fw-bold mb-4 text-center"><i class="fas fa-trophy text-warning me-2"></i> Papan Peringkat Siswa</h5>
+                        <div class="leaderboard-item d-flex justify-content-between align-items-center mb-3 rank-1">
+                            <div class="d-flex align-items-center">
+                                <div class="rank-num">1</div>
+                                <div class="avatar-sm mx-3 d-flex align-items-center justify-content-center text-warning"><i class="fas fa-user-astronaut"></i></div>
+                                <span class="fw-bold fs-7">Farhan Yusuf (XII-RPL)</span>
+                            </div>
+                            <span class="badge bg-cyan rounded-pill">2,940 XP</span>
+                        </div>
+                        <div class="leaderboard-item d-flex justify-content-between align-items-center mb-3 rank-2">
+                            <div class="d-flex align-items-center">
+                                <div class="rank-num">2</div>
+                                <div class="avatar-sm mx-3 d-flex align-items-center justify-content-center text-light"><i class="fas fa-user-ninja"></i></div>
+                                <span class="fw-bold fs-7">Siti Aminah (XI-MIPA)</span>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">2,810 XP</span>
+                        </div>
+                        <div class="leaderboard-item d-flex justify-content-between align-items-center rank-3">
+                            <div class="d-flex align-items-center">
+                                <div class="rank-num">3</div>
+                                <div class="avatar-sm mx-3 d-flex align-items-center justify-content-center text-white-50"><i class="fas fa-user-graduate"></i></div>
+                                <span class="fw-bold fs-7">Kevin Sanjaya (X-7)</span>
+                            </div>
+                            <span class="badge bg-secondary rounded-pill">2,650 XP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-primary-gradient text-white position-relative">
+        <div class="container py-4 position-relative z-2">
+            <div class="row text-center g-4">
+                <div class="col-6 col-md-3">
+                    <h2 class="display-5 fw-bold counter" data-target="100">0</h2>
+                    <p class="text-light mb-0 fs-7 text-uppercase tracking-wider opacity-90">Materi Pokok</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h2 class="display-5 fw-bold counter" data-target="300">0</h2>
+                    <p class="text-light mb-0 fs-7 text-uppercase tracking-wider opacity-90">Video Interaktif</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h2 class="display-5 fw-bold counter" data-target="1000">0</h2>
+                    <p class="text-light mb-0 fs-7 text-uppercase tracking-wider opacity-90">Siswa Terdaftar</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h2 class="display-5 fw-bold counter" data-target="50">0</h2>
+                    <p class="text-light mb-0 fs-7 text-uppercase tracking-wider opacity-90">Proyek Karya</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portofolio" class="py-5 bg-navy-light">
+        <div class="container py-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="fw-bold text-white mb-2">Showcase Karya & Portofolio Siswa</h2>
+                <p class="text-muted">Galeri inovasi aplikasi, desain antarmuka, dan analisis data buatan siswa</p>
+            </div>
+            
+            <div class="row g-4" id="galeri">
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in">
+                    <div class="gallery-card overflow-hidden rounded-4">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80" alt="UI App" class="img-fluid w-100">
+                        <div class="gallery-overlay d-flex flex-column justify-content-end p-4">
+                            <span class="badge bg-cyan rounded-pill align-self-start mb-2">Aplikasi Mobile</span>
+                            <h5 class="text-white fw-bold mb-1">E-School Smart System</h5>
+                            <p class="text-light fs-7 mb-0">Kelompok 3 Kelas XII-RPL</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="gallery-card overflow-hidden rounded-4">
+                        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=600&q=80" alt="Code" class="img-fluid w-100">
+                        <div class="gallery-overlay d-flex flex-column justify-content-end p-4">
+                            <span class="badge bg-primary rounded-pill align-self-start mb-2">AI Agent</span>
+                            <h5 class="text-white fw-bold mb-1">Smart Chatbot Pertanian</h5>
+                            <p class="text-light fs-7 mb-0">Ahmad Zaki (XI-MIPA 1)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="gallery-card overflow-hidden rounded-4">
+                        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80" alt="Data Science" class="img-fluid w-100">
+                        <div class="gallery-overlay d-flex flex-column justify-content-end p-4">
+                            <span class="badge bg-warning rounded-pill align-self-start mb-2 text-dark">Data Visual</span>
+                            <h5 class="text-white fw-bold mb-1">Dashboard Stunting Daerah</h5>
+                            <p class="text-light fs-7 mb-0">Tim Analisis Data Kelas X-A</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-navy-dark text-white overflow-hidden">
+        <div class="container py-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="fw-bold mb-2">Testimoni Siswa & Alumni</h2>
+                <p class="text-muted">Tanggapan pengalaman belajar mereka di platform Informatika Studio</p>
+            </div>
+            
+            <div id="testiCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8 text-center">
+                                <div class="p-4 p-md-5 bg-glass-card rounded-4 position-relative">
+                                    <i class="fas fa-quote-left display-4 text-cyan opacity-20 position-absolute top-0 start-0 m-4"></i>
+                                    <p class="lead mb-4 fs-6 italic">"Materi koding dan jaringan yang tadinya bikin pusing, sekarang gampang dipahami karena ada video animasi interaktif dan praktikum virtualnya!"</p>
+                                    <div class="d-flex align-items-center justify-content-center">
+                                        <div class="avatar-sm bg-cyan rounded-circle me-3 d-flex align-items-center justify-content-center fw-bold">RH</div>
+                                        <div class="text-start">
+                                            <h6 class="fw-bold mb-0">Rian Hidayat</h6>
+                                            <small class="text-cyan">Siswa Kelas XII RPL</small>
+                                            <div class="text-warning small"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tentang" class="py-5 bg-navy-light text-white">
+        <div class="container py-4">
+            <div class="row g-5">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <h2 class="fw-bold mb-3">Tentang Informatika Studio</h2>
+                    <p class="text-muted mb-4">Kami menghadirkan ruang belajar digital Informatika SMA unggulan yang inovatif, ramah pengguna, dan berorientasi pada kesiapan teknologi masa depan.</p>
+                    <div id="kontak">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="icon-contact bg-cyan text-white me-3"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <h6 class="mb-0 text-muted fs-7">Lokasi Laboratorium</h6>
+                                <span class="fw-bold fs-7 text-white">SMA Informatika Studio, Jakarta</span>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="icon-contact bg-primary text-white me-3"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <h6 class="mb-0 text-muted fs-7">Surel Resmi</h6>
+                                <span class="fw-bold fs-7 text-white">kontak@informatikastudio.sch.id</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="p-4 bg-glass-card rounded-4">
+                        <h5 class="fw-bold mb-4">Kirim Pesan / Konsultasi</h5>
+                        <form id="contactForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted fs-7">Nama Lengkap</label>
+                                    <input type="text" class="form-control bg-dark-input text-white border-0 py-2.5" required placeholder="Nama Anda">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted fs-7">Alamat Email</label>
+                                    <input type="email" class="form-control bg-dark-input text-white border-0 py-2.5" required placeholder="email@domain.com">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label text-muted fs-7">Pesan Anda</label>
+                                    <textarea class="form-control bg-dark-input text-white border-0 py-2.5" rows="4" required placeholder="Tuliskan pertanyaan atau tanggapan..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-cyan px-4 py-2.5 rounded-pill w-100">
+                                        <i class="fas fa-paper-plane me-2"></i> Kirim Pesan
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-4 bg-navy-dark text-white border-top border-secondary border-opacity-10">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-5">
+                    <a class="navbar-brand d-flex align-items-center mb-3" href="#beranda">
+                        <div class="logo-badge me-2">AI</div>
+                        <span class="fw-bold text-white fs-5">Informatika Studio</span>
+                    </a>
+                    <p class="text-muted fs-7 mb-0">Platform Edukasi Informatika Modern SMA. Mengasah talenta digital muda Indonesia.</p>
+                </div>
+                <div class="col-6 col-lg-3 offset-lg-1">
+                    <h6 class="fw-bold text-white mb-3">Menu Pintas</h6>
+                    <ul class="list-unstyled fs-7">
+                        <li class="mb-2"><a href="#materi" class="text-muted text-decoration-none">Modul Materi</a></li>
+                        <li class="mb-2"><a href="#lkpd" class="text-muted text-decoration-none">LKPD Digital</a></li>
+                        <li><a href="#quiz" class="text-muted text-decoration-none">Quiz & Leaderboard</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h6 class="fw-bold text-white mb-3">Ikuti Kami</h6>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="social-icon-btn"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon-btn"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon-btn"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary opacity-10">
+            <div class="d-flex flex-wrap justify-content-between align-items-center pt-2 fs-7 text-muted">
+                <span>&copy; 2026 Informatika Studio. Hak Cipta Dilindungi.</span>
+                <span>Responsive & Firebase Ready</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Elements -->
+    <button id="scrollToTop" class="btn btn-cyan rounded-circle position-fixed bottom-0 end-0 m-4 z-3 shadow-glow" style="display:none; width:45px; height:45px;">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Modal Login Multiuser -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-glass-card text-white border-0">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-lock text-cyan me-2"></i> Portal Masuk</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body pt-4">
+                    <ul class="nav nav-pills nav-justified mb-4">
+                        <li class="nav-item">
+                            <button class="nav-link active rounded-pill text-white btn-sm" data-bs-toggle="pill" data-bs-target="#panel-siswa">Dashboard Siswa</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link rounded-pill text-white btn-sm" data-bs-toggle="pill" data-bs-target="#panel-guru">Portal Guru</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="panel-siswa">
+                            <form id="formSiswa">
+                                <div class="mb-3">
+                                    <input type="email" class="form-control bg-dark-input text-white border-0" placeholder="NISN / Email Siswa" required>
+                                </div>
+                                <div class="mb-3">
+                                    <input type="password" class="form-control bg-dark-input text-white border-0" placeholder="Password" required>
+                                </div>
+                                <button type="submit" class="btn btn-cyan w-100 rounded-pill py-2">Masuk Ruang Belajar</button>
+                            </form>
+                        </div>
+                        <div class="tab-pane fade" id="panel-guru">
+                            <form id="formGuru">
+                                <div class="alert bg-primary bg-opacity-20 border-primary text-white fs-7 mb-3 rounded-3">
+                                    <i class="fas fa-chalkboard-teacher me-1 text-cyan"></i> <strong>Portal Khusus Pendidik:</strong> Gunakan akun NIP untuk mengelola materi, koreksi LKPD, dan evaluasi siswa.
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fs-7 text-muted">NIP / Email Pendidik</label>
+                                    <input type="email" id="guruEmail" class="form-control bg-dark-input text-white border-0" value="guru.informatika@sekolah.sch.id" placeholder="NIP / Email Guru" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fs-7 text-muted">Kata Sandi</label>
+                                    <input type="password" id="guruPass" class="form-control bg-dark-input text-white border-0" value="12345678" placeholder="Password" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 shadow-glow fw-semibold mb-2">
+                                    <i class="fas fa-sign-in-alt me-2"></i> Masuk Dashboard Guru
+                                </button>
+                                <button type="button" class="btn btn-outline-info w-100 rounded-pill btn-sm text-cyan border-cyan" onclick="demoLoginGuru()">
+                                    ⚡ Quick Demo Login Guru
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Dashboard Guru -->
+    <div class="modal fade" id="guruDashboardModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content bg-navy-dark text-white border border-secondary border-opacity-25">
+                <div class="modal-header border-bottom border-secondary border-opacity-25 bg-navy-medium py-3">
+                    <div class="d-flex align-items-center">
+                        <div class="avatar-sm bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3 fw-bold fs-5">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title fw-bold mb-0">Dashboard Pendidik & Pengampu</h5>
+                            <small class="text-cyan">Dra. Endang Susilowati, M.Kom • NIP: 19850312 201001 2 015</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 bg-navy-dark">
+                    <!-- Stat Cards Guru -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-6 col-md-3">
+                            <div class="p-3 bg-glass-card rounded-4 border border-secondary border-opacity-10 text-center">
+                                <i class="fas fa-user-graduate text-cyan fs-3 mb-2"></i>
+                                <h3 class="fw-bold mb-0 text-white">128</h3>
+                                <small class="text-muted fs-7">Siswa Aktif</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="p-3 bg-glass-card rounded-4 border border-secondary border-opacity-10 text-center">
+                                <i class="fas fa-file-signature text-warning fs-3 mb-2"></i>
+                                <h3 class="fw-bold mb-0 text-warning" id="countLkpdMasuk">18</h3>
+                                <small class="text-muted fs-7">LKPD Perlu Dinilai</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="p-3 bg-glass-card rounded-4 border border-secondary border-opacity-10 text-center">
+                                <i class="fas fa-book-open text-primary fs-3 mb-2"></i>
+                                <h3 class="fw-bold mb-0 text-white" id="countMateriModul">7</h3>
+                                <small class="text-muted fs-7">Modul Diterbitkan</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="p-3 bg-glass-card rounded-4 border border-secondary border-opacity-10 text-center">
+                                <i class="fas fa-chart-line text-success fs-3 mb-2"></i>
+                                <h3 class="fw-bold mb-0 text-success">88.5</h3>
+                                <small class="text-muted fs-7">Rata-Rata Kelas</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nav Tabs Guru -->
+                    <ul class="nav nav-pills bg-navy-medium p-1.5 rounded-4 mb-4 border border-secondary border-opacity-10" id="guruTabs" role="tablist">
+                        <li class="nav-item flex-fill text-center" role="presentation">
+                            <button class="nav-link active rounded-3 w-100 fs-7 fw-semibold text-white" id="tab-koreksi" data-bs-toggle="pill" data-bs-target="#content-koreksi" type="button">
+                                📝 Koreksi LKPD Siswa <span class="badge bg-warning text-dark rounded-pill ms-1">18</span>
+                            </button>
+                        </li>
+                        <li class="nav-item flex-fill text-center" role="presentation">
+                            <button class="nav-link rounded-3 w-100 fs-7 fw-semibold text-white" id="tab-tambah-materi" data-bs-toggle="pill" data-bs-target="#content-tambah-materi" type="button">
+                                ➕ Buat Modul Materi
+                            </button>
+                        </li>
+                        <li class="nav-item flex-fill text-center" role="presentation">
+                            <button class="nav-link rounded-3 w-100 fs-7 fw-semibold text-white" id="tab-quiz-builder" data-bs-toggle="pill" data-bs-target="#content-quiz-builder" type="button">
+                                🧠 Pembuat Quiz HOTS
+                            </button>
+                        </li>
+                        <li class="nav-item flex-fill text-center" role="presentation">
+                            <button class="nav-link rounded-3 w-100 fs-7 fw-semibold text-white" id="tab-rekap" data-bs-toggle="pill" data-bs-target="#content-rekap" type="button">
+                                📊 Rekap Nilai Siswa
+                            </button>
+                        </li>
+                    </ul>
+
+                    <!-- Tab Contents Guru -->
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="content-koreksi">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="fw-bold text-cyan mb-0"><i class="fas fa-tasks me-2"></i>Daftar Pengumpulan LKPD Terbaru</h6>
+                                <span class="fs-7 text-muted">Menampilkan tugas belum diperiksa</span>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-dark table-hover align-middle border border-secondary border-opacity-10 rounded-3 overflow-hidden fs-7">
+                                    <thead class="bg-navy-medium text-muted">
+                                        <tr>
+                                            <th>Siswa</th>
+                                            <th>Kelas</th>
+                                            <th>Modul LKPD</th>
+                                            <th>Tanggal</th>
+                                            <th>Berkas</th>
+                                            <th>Nilai & Feedback</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tableKoreksiLkpd">
+                                        <tr>
+                                            <td class="fw-bold">Farhan Yusuf</td>
+                                            <td><span class="badge bg-primary rounded-pill">XII-RPL</span></td>
+                                            <td>LKPD 01: Algoritma Pencarian</td>
+                                            <td class="text-muted">Hari ini, 08:30</td>
+                                            <td><a href="#" class="text-cyan text-decoration-none" onclick="triggerNotification('Membuka pratinjau berkas PDF siswa...')"><i class="fas fa-file-pdf me-1 text-danger"></i> farhan_lkpd1.pdf</a></td>
+                                            <td>
+                                                <input type="number" class="form-control form-control-sm bg-dark-input text-white border-secondary border-opacity-25 d-inline-block w-auto text-center" value="95" min="0" max="100" style="width:70px;">
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-sm btn-cyan rounded-pill px-3" onclick="koreksiSelesai(this, 'Farhan Yusuf')"><i class="fas fa-check me-1"></i> Simpan</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold">Siti Aminah</td>
+                                            <td><span class="badge bg-info text-dark rounded-pill">XI-MIPA 1</span></td>
+                                            <td>Praktikum: Topologi Jaringan</td>
+                                            <td class="text-muted">Kemarin, 14:15</td>
+                                            <td><a href="#" class="text-cyan text-decoration-none" onclick="triggerNotification('Membuka pratinjau file simulasi Packet Tracer...')"><i class="fas fa-file-archive me-1 text-warning"></i> siti_topologi.pkt</a></td>
+                                            <td>
+                                                <input type="number" class="form-control form-control-sm bg-dark-input text-white border-secondary border-opacity-25 d-inline-block w-auto text-center" value="90" min="0" max="100" style="width:70px;">
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-sm btn-cyan rounded-pill px-3" onclick="koreksiSelesai(this, 'Siti Aminah')"><i class="fas fa-check me-1"></i> Simpan</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold">Kevin Sanjaya</td>
+                                            <td><span class="badge bg-secondary rounded-pill">X-7</span></td>
+                                            <td>Proyek Kelompok: Agent AI</td>
+                                            <td class="text-muted">26 Juli 2026</td>
+                                            <td><a href="#" class="text-cyan text-decoration-none" onclick="triggerNotification('Membuka tautan Github siswa...')"><i class="fab fa-github me-1 text-light"></i> kevin/ai-agent</a></td>
+                                            <td>
+                                                <input type="number" class="form-control form-control-sm bg-dark-input text-white border-secondary border-opacity-25 d-inline-block w-auto text-center" value="88" min="0" max="100" style="width:70px;">
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-sm btn-cyan rounded-pill px-3" onclick="koreksiSelesai(this, 'Kevin Sanjaya')"><i class="fas fa-check me-1"></i> Simpan</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="content-tambah-materi">
+                            <div class="p-4 bg-glass-card rounded-4 border border-secondary border-opacity-10">
+                                <h6 class="fw-bold text-cyan mb-3"><i class="fas fa-plus-circle me-2"></i>Terbitkan Modul Pembelajaran Baru</h6>
+                                <form id="formTambahMateri">
+                                    <div class="row g-3">
+                                        <div class="col-md-8">
+                                            <label class="form-label fs-7 text-muted">Judul Materi / Topik</label>
+                                            <input type="text" id="newJudulMateri" class="form-control bg-dark-input text-white border-0" placeholder="Contoh: Pemrograman Sisi Server dengan Node.js" required>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label fs-7 text-muted">Tingkat Kelas</label>
+                                            <select id="newKelasMateri" class="form-select bg-dark-input text-white border-0" required>
+                                                <option value="10">Kelas X</option>
+                                                <option value="11">Kelas XI</option>
+                                                <option value="12" selected>Kelas XII</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label fs-7 text-muted">Deskripsi Singkat / Capaian Pembelajaran</label>
+                                            <textarea id="newDescMateri" class="form-control bg-dark-input text-white border-0" rows="3" placeholder="Jelaskan ringkasan materi dan poin utama yang akan dipelajari siswa..." required></textarea>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fs-7 text-muted">URL Sampul Gambar (Unsplash/Direct Link)</label>
+                                            <input type="url" id="newImgMateri" class="form-control bg-dark-input text-white border-0" placeholder="https://images.unsplash.com/photo-..." value="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=500&q=80">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fs-7 text-muted">Tautan Lampiran Modul PDF / Drive</label>
+                                            <input type="url" id="newPdfMateri" class="form-control bg-dark-input text-white border-0" placeholder="https://drive.google.com/..." value="https://example.com/modul-pembelajaran.pdf">
+                                        </div>
+                                        <div class="col-12 mt-4 text-end">
+                                            <button type="submit" class="btn btn-cyan px-4 rounded-pill">
+                                                🚀 Publikasikan Ke Halaman Siswa
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="content-quiz-builder">
+                            <div class="p-4 bg-glass-card rounded-4 border border-secondary border-opacity-10">
+                                <h6 class="fw-bold text-cyan mb-3"><i class="fas fa-brain me-2"></i>Buat Soal Quiz HOTS Baru</h6>
+                                <form id="formQuizBuilder" onsubmit="tambahSoalQuiz(event)">
+                                    <div class="row g-3">
+                                        <div class="col-md-4">
+                                            <label class="form-label fs-7 text-muted">Kategori Matapelajaran</label>
+                                            <select class="form-select bg-dark-input text-white border-0">
+                                                <option>Berpikir Komputasional</option>
+                                                <option>Algoritma & Pemrograman</option>
+                                                <option>Jaringan Komputer</option>
+                                                <option>Artificial Intelligence</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label fs-7 text-muted">Target Kelas</label>
+                                            <select class="form-select bg-dark-input text-white border-0">
+                                                <option>Kelas X</option>
+                                                <option>Kelas XI</option>
+                                                <option>Kelas XII</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label fs-7 text-muted">Tingkat Kesulitan</label>
+                                            <select class="form-select bg-dark-input text-white border-0">
+                                                <option>Sangat Tinggi (HOTS - C5/C6)</option>
+                                                <option>Sedang (Sedang - C3/C4)</option>
+                                                <option>Dasar (Dasar - C1/C2)</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label fs-7 text-muted">Pertanyaan / Kasus (Studi Kasus HOTS)</label>
+                                            <textarea class="form-control bg-dark-input text-white border-0" rows="3" placeholder="Tuliskan pertanyaan studi kasus yang membutuhkan analisis siswa..." required></textarea>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fs-7 text-muted">Pilihan A</label>
+                                            <input type="text" class="form-control bg-dark-input text-white border-0" placeholder="Jawaban A" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fs-7 text-muted">Pilihan B</label>
+                                            <input type="text" class="form-control bg-dark-input text-white border-0" placeholder="Jawaban B" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fs-7 text-muted">Pilihan C</label>
+                                            <input type="text" class="form-control bg-dark-input text-white border-0" placeholder="Jawaban C" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fs-7 text-muted">Pilihan D</label>
+                                            <input type="text" class="form-control bg-dark-input text-white border-0" placeholder="Jawaban D" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fs-7 text-muted">Kunci Jawaban Benar</label>
+                                            <select class="form-select bg-dark-input text-white border-0">
+                                                <option>Pilihan A</option>
+                                                <option>Pilihan B</option>
+                                                <option>Pilihan C</option>
+                                                <option>Pilihan D</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fs-7 text-muted">Bobot Poin (XP)</label>
+                                            <input type="number" class="form-control bg-dark-input text-white border-0" value="100">
+                                        </div>
+                                        <div class="col-12 mt-4 text-end">
+                                            <button type="submit" class="btn btn-cyan px-4 rounded-pill">
+                                                💾 Simpan Ke Bank Soal Quiz
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="content-rekap">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="fw-bold text-cyan mb-0"><i class="fas fa-poll me-2"></i>Rekapitulasi Keaktifan & Poin XP Siswa</h6>
+                                <button class="btn btn-sm btn-outline-light rounded-pill px-3" onclick="triggerNotification('Mengunduh Laporan Rekap Nilai Format Excel (.xlsx)...')">
+                                    <i class="fas fa-file-excel text-success me-1"></i> Ekspor Excel
+                                </button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-dark table-striped align-middle fs-7 rounded-3 overflow-hidden">
+                                    <thead>
+                                        <tr class="bg-navy-medium text-muted">
+                                            <th>#</th>
+                                            <th>Nama Siswa</th>
+                                            <th>Kelas</th>
+                                            <th>Tugas Selesai</th>
+                                            <th>Rata Quiz</th>
+                                            <th>Poin XP</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td class="fw-bold">Farhan Yusuf</td>
+                                            <td>XII-RPL</td>
+                                            <td>12 / 12</td>
+                                            <td><span class="text-success fw-bold">96.0</span></td>
+                                            <td><span class="badge bg-cyan text-white">2,940 XP</span></td>
+                                            <td><span class="badge bg-success bg-opacity-20 text-success border border-success">Sangat Baik</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td class="fw-bold">Siti Aminah</td>
+                                            <td>XI-MIPA 1</td>
+                                            <td>11 / 12</td>
+                                            <td><span class="text-success fw-bold">92.5</span></td>
+                                            <td><span class="badge bg-primary text-white">2,810 XP</span></td>
+                                            <td><span class="badge bg-success bg-opacity-20 text-success border border-success">Sangat Baik</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td class="fw-bold">Kevin Sanjaya</td>
+                                            <td>X-7</td>
+                                            <td>10 / 12</td>
+                                            <td><span class="text-warning fw-bold">85.0</span></td>
+                                            <td><span class="badge bg-secondary text-white">2,650 XP</span></td>
+                                            <td><span class="badge bg-info bg-opacity-20 text-info border border-info">Tuntas</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td class="fw-bold">Rian Hidayat</td>
+                                            <td>XII-RPL</td>
+                                            <td>12 / 12</td>
+                                            <td><span class="text-success fw-bold">90.0</span></td>
+                                            <td><span class="badge bg-secondary text-white">2,500 XP</span></td>
+                                            <td><span class="badge bg-info bg-opacity-20 text-info border border-info">Tuntas</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top border-secondary border-opacity-25 bg-navy-medium py-2.5">
+                    <button type="button" class="btn btn-outline-light btn-sm rounded-pill px-4" data-bs-dismiss="modal">Tutup Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast Element -->
+    <div class="toast-container position-fixed bottom-0 start-0 p-3">
+        <div id="appToast" class="toast bg-glass-card text-white border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header bg-navy-light text-white border-0">
+                <i class="fas fa-bell text-cyan me-2"></i>
+                <strong class="me-auto">Notifikasi Studio</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                Aksi berhasil dijalankan.
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        const dbMateri = [
+            { id: 1, kelas: "10", judul: "Berpikir Komputasional", desc: "Fondasi dasar pemecahan masalah kompleks dengan dekomposisi, abstraksi, dan algoritma.", img: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=500&q=80" },
+            { id: 2, kelas: "10", judul: "Sistem Komputer", desc: "Mempelajari siklus data arsitektur Von Neumann, perangkat keras, dan fungsi sistem operasi.", img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80" },
+            { id: 3, kelas: "10", judul: "Jaringan Komputer & Internet", desc: "Konseptual dasar konfigurasi LAN, topologi star/mesh, IP Addressing, dan protokol routing.", img: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=500&q=80" },
+            { id: 4, kelas: "11", judul: "Analisis Data", desc: "Ekstraksi data terstruktur, pembersihan data pencilan, dan visualisasi chart interaktif.", img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80" },
+            { id: 5, kelas: "11", judul: "Algoritma & Pemrograman", desc: "Konstruksi kontrol program, rekursi, runtime analisis, dan pembuatan aplikasi modular.", img: "https://images.unsplash.com/photo-1605379399642-870262d3d051?auto=format&fit=crop&w=500&q=80" },
+            { id: 6, kelas: "12", judul: "Artificial Intelligence Modern", desc: "Penerapan Machine Learning sederhana, Machine Vision, dan Etika Penggunaan AI.", img: "https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=500&q=80" },
+            { id: 7, kelas: "12", judul: "Literasi Digital & Etika Cyber", desc: "Keamanan data pribadi, pencegahan phishing, hukum ITE, dan rekayasa sosial.", img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=500&q=80" }
+        ];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // Preloader animation
+            const preloader = document.getElementById("preloader");
+            if (preloader) {
+                setTimeout(() => {
+                    preloader.style.opacity = "0";
+                    setTimeout(() => preloader.style.display = "none", 500);
+                }, 400);
+            }
+
+            // Init AOS Animation
+            AOS.init({
+                duration: 800,
+                once: true,
+                mirror: false
+            });
+
+            // Sticky Navbar Glassmorphism
+            const navbar = document.getElementById("mainNavbar");
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 40) {
+                    navbar.classList.add("scrolled");
+                } else {
+                    navbar.classList.remove("scrolled");
+                }
+            });
+
+            const materiGrid = document.getElementById("materiGrid");
+            const inputSearch = document.getElementById("searchMateri");
+            const selectFilter = document.getElementById("filterMateri");
+
+            function renderMateri(data) {
+                if(!materiGrid) return;
+                materiGrid.innerHTML = "";
+                
+                if(data.length === 0) {
+                    materiGrid.innerHTML = `<div class="col-12 text-center text-muted py-5"><i class="fas fa-folder-open fs-2 mb-3 d-block"></i>Materi tidak ditemukan.</div>`;
+                    return;
+                }
+
+                data.forEach((item, index) => {
+                    const cardHtml = `
+                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="${(index % 3) * 100}">
+                            <div class="materi-card d-flex flex-column h-100">
+                                <div class="materi-img-wrapper">
+                                    <img src="${item.img}" class="img-fluid w-100 h-100 object-fit-cover" alt="${item.judul}">
+                                    <span class="badge bg-dark bg-opacity-75 position-absolute top-0 end-0 m-3 rounded-pill">Kelas ${item.kelas}</span>
+                                </div>
+                                <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+                                    <div>
+                                        <h5 class="fw-bold text-white mb-2">${item.judul}</h5>
+                                        <p class="text-muted fs-7 mb-4">${item.desc}</p>
+                                    </div>
+                                    <button class="btn btn-sm btn-outline-cyan w-100 rounded-pill py-2 text-start d-flex justify-content-between align-items-center" onclick="triggerNotification('Membuka modul: ${item.judul}')">
+                                        <span>Pelajari Materi →</span>
+                                        <i class="fas fa-arrow-right fs-7"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    materiGrid.insertAdjacentHTML("beforeend", cardHtml);
+                });
+            }
+
+            renderMateri(dbMateri);
+
+            function handleSearchFilter() {
+                const keyword = inputSearch.value.toLowerCase().trim();
+                const selectedKelas = selectFilter.value;
+
+                const filteredData = dbMateri.filter(item => {
+                    const matchesSearch = item.judul.toLowerCase().includes(keyword) || item.desc.toLowerCase().includes(keyword);
+                    const matchesFilter = selectedKelas === "all" || item.kelas === selectedKelas;
+                    return matchesSearch && matchesFilter;
+                });
+                
+                renderMateri(filteredData);
+            }
+
+            if(inputSearch && selectFilter) {
+                inputSearch.addEventListener("input", handleSearchFilter);
+                selectFilter.addEventListener("change", handleSearchFilter);
+            }
+
+            // Animated Counters
+            const counters = document.querySelectorAll(".counter");
+            const speed = 200;
+
+            const startCounter = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const updateCount = () => {
+                            const target = parseInt(counter.getAttribute("data-target"));
+                            const count = parseInt(counter.innerText);
+                            const inc = Math.ceil(target / speed);
+
+                            if (count < target) {
+                                counter.innerText = count + inc;
+                                setTimeout(updateCount, 15);
+                            } else {
+                                counter.innerText = target + "+";
+                            }
+                        };
+                        updateCount();
+                        observer.unobserve(counter);
+                    }
+                });
+            };
+
+            const counterObserver = new IntersectionObserver(startCounter, { threshold: 0.5 });
+            counters.forEach(counter => counterObserver.observe(counter));
+
+            const scrollToTopBtn = document.getElementById("scrollToTop");
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 400) {
+                    scrollToTopBtn.style.display = "block";
+                } else {
+                    scrollToTopBtn.style.display = "none";
+                }
+            });
+
+            scrollToTopBtn.addEventListener("click", () => {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+
+            const themeToggle = document.getElementById("themeToggle");
+            const htmlElement = document.documentElement;
+
+            themeToggle.addEventListener("click", () => {
+                const currentTheme = htmlElement.getAttribute("data-bs-theme");
+                if (currentTheme === "dark") {
+                    htmlElement.setAttribute("data-bs-theme", "light");
+                    themeToggle.innerHTML = `<i class="fas fa-sun text-warning"></i>`;
+                } else {
+                    htmlElement.setAttribute("data-bs-theme", "dark");
+                    themeToggle.innerHTML = `<i class="fas fa-moon"></i>`;
+                }
+            });
+
+            // Form Handlers
+            document.getElementById("formSiswa")?.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const modal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                if(modal) modal.hide();
+                triggerNotification("Selamat Datang! Login Siswa Berhasil.");
+            });
+
+            document.getElementById("formGuru")?.addEventListener("submit", (e) => {
+                e.preventDefault();
+                demoLoginGuru();
+            });
+
+            document.getElementById("formTambahMateri")?.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const judul = document.getElementById("newJudulMateri").value;
+                const kelas = document.getElementById("newKelasMateri").value;
+                const desc = document.getElementById("newDescMateri").value;
+                const img = document.getElementById("newImgMateri").value;
+
+                const newObj = {
+                    id: dbMateri.length + 1,
+                    kelas: kelas,
+                    judul: judul,
+                    desc: desc,
+                    img: img || "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=500&q=80"
+                };
+
+                dbMateri.unshift(newObj);
+                renderMateri(dbMateri);
+
+                const countEl = document.getElementById("countMateriModul");
+                if(countEl) countEl.innerText = dbMateri.length;
+
+                triggerNotification(`Modul Baru "${judul}" Berhasil Diterbitkan!`);
+                e.target.reset();
+
+                // Switch to koreksi tab
+                const tabKoreksi = document.getElementById("tab-koreksi");
+                if(tabKoreksi) tabKoreksi.click();
+            });
+
+            document.getElementById("contactForm")?.addEventListener("submit", (e) => {
+                e.preventDefault();
+                triggerNotification("Pesan Anda telah berhasil dikirim!");
+                e.target.reset();
+            });
+        });
+
+        function demoLoginGuru() {
+            const loginModalEl = document.getElementById('loginModal');
+            const loginModal = bootstrap.Modal.getInstance(loginModalEl);
+            if(loginModal) loginModal.hide();
+
+            setTimeout(() => {
+                const guruModal = new bootstrap.Modal(document.getElementById('guruDashboardModal'));
+                guruModal.show();
+                triggerNotification("Autentikasi Pendidik Sukses! Selamat datang di Dashboard Guru.");
+            }, 300);
+        }
+
+        function koreksiSelesai(btn, namaSiswa) {
+            const row = btn.closest('tr');
+            if(row) {
+                row.style.opacity = '0.5';
+                btn.disabled = true;
+                btn.innerHTML = `<i class="fas fa-check-circle text-success me-1"></i> Tersimpan`;
+                
+                const countLkpd = document.getElementById('countLkpdMasuk');
+                if(countLkpd) {
+                    let current = parseInt(countLkpd.innerText);
+                    if(current > 0) countLkpd.innerText = current - 1;
+                }
+                
+                triggerNotification(`Nilai & Feedback untuk ${namaSiswa} berhasil disimpan!`);
+            }
+        }
+
+        function tambahSoalQuiz(e) {
+            e.preventDefault();
+            triggerNotification("Soal Quiz HOTS baru berhasil disimpan ke Bank Soal!");
+            e.target.reset();
+        }
+
+        function switchMedia(url, element) {
+            document.getElementById("mediaPlayer").src = url;
+            document.querySelectorAll(".media-item").forEach(el => el.classList.remove("active-media"));
+            element.classList.add("active-media");
+        }
+
+        function triggerNotification(msg) {
+            const toastEl = document.getElementById('appToast');
+            document.getElementById('toastMessage').innerText = msg;
+            const toast = new bootstrap.Toast(toastEl);
+            toast.show();
+        }
+
+        function startQuizModal() {
+            triggerNotification("Menyiapkan Sesi Quiz HOTS Informatika...");
+        }
+    </script>
+</body>
+</html>
